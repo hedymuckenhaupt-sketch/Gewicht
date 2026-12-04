@@ -93,6 +93,67 @@
     box-shadow:0 10px 30px -8px rgba(63,111,240,.7),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s}
   .primary:active{transform:scale(.98)}
 
+  /* Einstellungen */
+  .hdr-r{display:flex;gap:8px;align-items:center}
+  .iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);
+    background:var(--glass-2);border:1px solid var(--stroke);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+  .iconbtn svg{width:19px;height:19px}
+  .iconbtn:active{transform:scale(.94);background:rgba(255,255,255,.14)}
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:560px;margin:0 auto;
+    padding:10px 20px calc(env(safe-area-inset-bottom) + 20px);border-radius:28px 28px 0 0;
+    background:rgba(18,22,34,.88);border:1px solid rgba(255,255,255,.1);border-bottom:0;
+    -webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);
+    transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.2,1);box-shadow:0 -20px 60px rgba(0,0,0,.5);max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .sheet.open{transform:none}
+  body.sheet-open .sheet-bg{opacity:1;pointer-events:auto}
+  .grab{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 16px}
+  .sheet h2{font-size:20px;margin-bottom:4px}
+  .sheet p{margin:0 0 16px;font-size:13px;color:var(--muted)}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fld span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:550}
+  .fld input{width:100%;height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.28);
+    color:var(--text);font:inherit;font-size:17px;padding:0 12px;outline:0;-webkit-appearance:none;appearance:none;display:block;text-align:left}
+  .fld input::-webkit-date-and-time-value{text-align:left}
+  .fld input:focus{border-color:rgba(127,178,255,.55)}
+  .fld.full{grid-column:1/-1}
+  .fld select{width:100%;height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.28);
+    color:var(--text);font:inherit;font-size:16px;padding:0 36px 0 12px;outline:0;-webkit-appearance:none;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23aab' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;background-size:12px}
+  .sheet .seg{margin:0 0 14px}
+  .unit{position:relative}
+  .unit em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);font-size:15px;pointer-events:none}
+  .finfo{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .finfo b{color:var(--text);font-weight:650}
+  .ghost{width:100%;height:46px;margin-top:8px;border-radius:14px;background:transparent;color:var(--muted);font-size:15px;font-weight:600}
+
+  /* Kalorien */
+  .kc-big{display:flex;align-items:baseline;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .kc-big b{font-family:var(--num);font-size:42px;font-weight:700;letter-spacing:-1.2px;line-height:1;
+    background:linear-gradient(180deg,#fff 30%,#ffd6ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kc-big span{color:var(--muted);font-size:14px;font-weight:600}
+  .kc-sub{font-size:12.5px;color:var(--faint);margin-top:6px;line-height:1.45}
+  .kc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+  .kc-tile{border-radius:16px;padding:10px 6px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+  .kc-tile small{display:block;font-size:11px;color:var(--muted)}
+  .kc-tile b{display:block;font-family:var(--num);font-size:17px;font-weight:700;margin:3px 0 1px}
+  .kc-eta{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.45}
+  .kc-eta b{color:var(--text);font-weight:650}
+  .kc-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);text-align:center}
+  .kc-flow small{display:block;font-size:11px;color:var(--muted)}
+  .kc-flow b{display:block;font-family:var(--num);font-size:16px;font-weight:650;margin-top:3px}
+  .kc-flow .arr{color:var(--faint);font-size:13px}
+  .kc-flow .now b{color:#ffc58a}
+  .kc-note{font-size:11.5px;color:var(--faint);margin-top:12px;line-height:1.45}
+  .kc-empty{font-size:14px;color:var(--muted);line-height:1.5;margin-top:10px}
+  .kc-lbl{font-size:12.5px;color:var(--muted);font-weight:550;margin-top:16px}
+  .seg.kc-seg{margin:7px 0 0}
+  .seg.kc-seg button{font-size:13px;padding:0 2px}
+  .kc-warn{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:12.5px;line-height:1.45;color:var(--warn);background:rgba(255,179,92,.1);border:1px solid rgba(255,179,92,.18)}
+  .kc-flow em{display:block;font-style:normal;font-size:11px;color:var(--faint);margin-top:2px}
+  .linkbtn{background:none;color:var(--blue);font-size:14.5px;font-weight:600;padding:6px 0}
+
   /* Wegovy */
   .med-top{display:flex;justify-content:space-between;align-items:center}
   .chip.med{color:#d4c8ff;background:rgba(139,92,246,.16);border-color:rgba(167,139,250,.28)}
@@ -206,7 +267,10 @@
       <div class="eyebrow" id="todayLbl">&nbsp;</div>
       <h1>Gewicht</h1>
     </div>
-    <div class="pill"><i></i>Ziel 80 kg</div>
+    <div class="hdr-r">
+      <div class="pill"><i></i><span>Ziel <b id="goalPill" style="font-weight:inherit">80</b> kg</span></div>
+      <button class="iconbtn" id="setBtn" aria-label="Start und Ziel einstellen"><svg viewBox="0 0 20 20"><path d="M3 5.5h8.5M15.5 5.5H17M3 14.5h1.5M8.5 14.5H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="13.5" cy="5.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6.5" cy="14.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+    </div>
   </header>
 
   <!-- Aktueller Stand -->
@@ -225,8 +289,8 @@
       <div class="ring-t"><b id="ringPct">0 %</b><small>geschafft</small></div>
     </div>
     <div class="hero-foot">
-      <div><small>Start</small><b>104,7</b></div>
-      <div><small>Ziel</small><b>80,0</b></div>
+      <div><small>Start</small><b id="footStart">–</b></div>
+      <div><small>Ziel</small><b id="footGoal">–</b></div>
       <div><small>Noch</small><b id="restKg">–</b></div>
     </div>
   </section>
@@ -260,6 +324,12 @@
     <div class="phases" id="phases"></div>
   </section>
 
+  <!-- Kalorien -->
+  <section class="card">
+    <div class="med-top"><h2>Kalorienbedarf</h2><button class="linkbtn" id="kcEdit" style="display:none">Bearbeiten</button></div>
+    <div id="kcBody"></div>
+  </section>
+
   <!-- Graph -->
   <section class="card">
     <div class="chart-head"><h2>Verlauf</h2><small id="chartInfo"></small></div>
@@ -275,7 +345,7 @@
     <div class="legend">
       <span><i></i>Ist</span>
       <span><i class="plan"></i>Zielverlauf</span>
-      <span><i class="goal"></i>80 kg</span>
+      <span><i class="goal"></i><span><b id="legGoal" style="font-weight:inherit">80</b> kg</span></span>
       <span><i class="med"></i>Wegovy-Dosis</span>
     </div>
   </section>
@@ -285,7 +355,7 @@
     <div class="card stat"><div class="k"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg>Soll heute</div><div class="v" id="sSoll">–</div><div class="s">laut Zielverlauf</div></div>
     <div class="card stat"><div class="k"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 6.5h12M5.5 1.8v2.6M10.5 1.8v2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Letzte 7 Tage</div><div class="v" id="s7">–</div><div class="s" id="s7s">Veränderung</div></div>
     <div class="card stat"><div class="k"><svg viewBox="0 0 16 16"><path d="M2 4l4.5 4.5 2.5-2.5L14 11m0 0V7.5M14 11h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tempo</div><div class="v" id="sTempo">–</div><div class="s" id="sTempoS">pro Woche</div></div>
-    <div class="card stat"><div class="k"><svg viewBox="0 0 16 16"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.6h-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Prognose 80 kg</div><div class="v" id="sEta">–</div><div class="s" id="sEtaS">Plan: Mitte Juni 2027</div></div>
+    <div class="card stat"><div class="k"><svg viewBox="0 0 16 16"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.6h-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Prognose <b id="etaGoal" style="font-weight:inherit">80</b> kg</span></div><div class="v" id="sEta">–</div><div class="s" id="sEtaS">–</div></div>
   </section>
 
   <!-- Meilensteine -->
@@ -315,10 +385,44 @@
     <div class="note">Die Daten liegen nur lokal auf diesem Gerät. Ab und zu ein Backup machen – z. B. in iCloud Drive –, dann geht beim Gerätewechsel nichts verloren.</div>
   </section>
 
-  <footer>Gewicht · v2.1</footer>
+  <footer>Gewicht · v2.4</footer>
 </div>
 
 <div id="toast"></div>
+
+<!-- Persönliche Daten -->
+<div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+  <div class="grab"></div>
+  <h2 id="psTitle">Persönliche Daten</h2>
+  <p>Für den Kalorienbedarf. Das Gewicht kommt automatisch aus deinen Einträgen.</p>
+  <div class="seg" id="pSex"><button type="button" data-v="m">Mann</button><button type="button" data-v="w">Frau</button></div>
+  <div class="fgrid">
+    <label class="fld"><span>Geburtsdatum</span><input type="date" id="pBirth"></label>
+    <label class="fld"><span>Größe</span><div class="unit"><input type="text" inputmode="numeric" id="pHeight" placeholder="180"><em>cm</em></div></label>
+    <label class="fld full"><span>Aktivität im Alltag</span><select id="pAct"></select></label>
+    <label class="fld full"><span>Eigenes Kalorienziel pro Tag (optional, für „Eigenes“)</span><div class="unit"><input type="text" inputmode="numeric" id="pTarget" placeholder="z. B. 1500"><em>kcal</em></div></label>
+  </div>
+  <div class="finfo" id="pInfo"></div>
+  <button class="primary" id="pSave">Übernehmen</button>
+  <button class="ghost" id="pCancel">Abbrechen</button>
+</div>
+
+<!-- Einstellungen -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"></div>
+  <h2 id="sheetTitle">Start &amp; Ziel</h2>
+  <p>Der Zielverlauf wird automatisch an deine Werte angepasst.</p>
+  <div class="fgrid">
+    <label class="fld"><span>Startdatum</span><input type="date" id="fStartDate"></label>
+    <label class="fld"><span>Startgewicht</span><div class="unit"><input type="text" inputmode="decimal" id="fStartW"><em>kg</em></div></label>
+    <label class="fld"><span>Zieldatum</span><input type="date" id="fGoalDate"></label>
+    <label class="fld"><span>Zielgewicht</span><div class="unit"><input type="text" inputmode="decimal" id="fGoal"><em>kg</em></div></label>
+  </div>
+  <div class="finfo" id="fInfo"></div>
+  <button class="primary" id="fSave">Übernehmen</button>
+  <button class="ghost" id="fReset">Auf Standard zurücksetzen</button>
+</div>
 
 <script>
 /* =================== Animierter Hintergrund (WebGL) =================== */
@@ -387,8 +491,11 @@ const CONFIG = {
   startDate: '2026-12-01',
   startWeight: 104.7,
   goal: 80,
-  // Zielverlauf (Stützpunkte, dazwischen linear)
-  plan: [
+  // Standardwerte für Start & Ziel (in der App änderbar)
+  defaults: { startDate: '2026-12-01', startWeight: 104.7, goal: 80, goalDate: '2027-06-15' },
+  // Form des Zielverlaufs (aus der ursprünglichen Prognose) – wird auf Start/Ziel skaliert
+  shape: [
+    ['2026-12-01', 104.7],
     ['2026-12-04', 102.3],
     ['2027-01-01', 98.4],
     ['2027-02-01', 94.3],
@@ -412,6 +519,8 @@ const CONFIG = {
 };
 const KEY = 'gewicht.entries.v1';
 const RKEY = 'gewicht.range.v1';
+const SKEY = 'gewicht.settings.v1';
+const PKEY = 'gewicht.profile.v1';
 
 /* =================== Helfer =================== */
 const $ = id => document.getElementById(id);
@@ -450,15 +559,99 @@ let entries = sortE(load());
 let range = (() => { try { return localStorage.getItem(RKEY) || 'plan'; } catch (e) { return 'plan'; } })();
 let showAll = false;
 
-const planPts = CONFIG.plan.map(([d, w]) => ({ x: dayNum(d), w }));
-const planEnd = planPts[planPts.length - 1];
+/* Start & Ziel (Einstellungen) */
+function validSettings(o) {
+  return o && /^\d{4}-\d{2}-\d{2}$/.test(o.startDate) && /^\d{4}-\d{2}-\d{2}$/.test(o.goalDate) &&
+    isFinite(o.startWeight) && isFinite(o.goal) && o.startWeight > o.goal && o.goal > 20 && dayNum(o.goalDate) > dayNum(o.startDate);
+}
+function loadSettings() {
+  try { const o = JSON.parse(localStorage.getItem(SKEY)); if (validSettings(o)) return o; } catch (e) {}
+  return { ...CONFIG.defaults };
+}
+let S = loadSettings();
+
+/* Zielverlauf: Form der ursprünglichen Prognose, skaliert auf Start → Ziel */
+const SHAPE = (() => {
+  const src = CONFIG.shape, a = dayNum(src[0][0]), b = dayNum(src[src.length - 1][0]);
+  const w0 = src[0][1], w1 = src[src.length - 1][1];
+  return src.map(([d, w]) => ({ t: (dayNum(d) - a) / (b - a), f: (w0 - w) / (w0 - w1) }));
+})();
+let planPts = [], planEnd = null, planStart = 0;
+function rebuildPlan() {
+  planStart = dayNum(S.startDate);
+  const end = dayNum(S.goalDate), span = end - planStart, drop = S.startWeight - S.goal;
+  planPts = SHAPE.map(p => ({ x: planStart + p.t * span, w: S.startWeight - drop * p.f }));
+  planEnd = planPts[planPts.length - 1];
+}
+rebuildPlan();
 function sollAt(x) {
-  if (x < planPts[0].x) return null;
+  if (x < planStart) return null;
   for (let i = 1; i < planPts.length; i++) {
     const a = planPts[i - 1], b = planPts[i];
     if (x <= b.x) return a.w + (b.w - a.w) * (x - a.x) / (b.x - a.x);
   }
-  return CONFIG.goal;
+  return S.goal;
+}
+/* Meilensteine: jeder Monatserste bis zum Zieldatum + Zieldatum */
+function milestones() {
+  const out = [], end = dayNum(S.goalDate);
+  const d = new Date(planStart * DAY);
+  let y = d.getUTCFullYear(), m = d.getUTCMonth() + 1;
+  for (let k = 0; k < 120; k++) {
+    if (m > 11) { m = 0; y++; }
+    const x = Math.round(Date.UTC(y, m, 1) / DAY);
+    if (x >= end) break;
+    out.push(x); m++;
+  }
+  out.push(end);
+  return out;
+}
+const kgS = v => fmt(v, v % 1 ? 1 : 0, 1);
+function applyLabels() {
+  $('goalPill').textContent = kgS(S.goal);
+  $('legGoal').textContent = kgS(S.goal);
+  $('etaGoal').textContent = kgS(S.goal);
+  $('footStart').textContent = fmt(S.startWeight);
+  $('footGoal').textContent = fmt(S.goal);
+}
+
+/* Kalorienbedarf (Mifflin-St-Jeor) */
+const ACT = [
+  [1.2, 'Kaum aktiv', 'Büro, wenig Bewegung'],
+  [1.375, 'Leicht aktiv', '1–3× Sport pro Woche'],
+  [1.55, 'Mäßig aktiv', '3–5× Sport pro Woche'],
+  [1.725, 'Sehr aktiv', '6–7× Sport pro Woche'],
+  [1.9, 'Extrem aktiv', 'körperliche Arbeit + Sport'],
+];
+function validProfile(o) {
+  return !!o && (o.sex === 'm' || o.sex === 'w') && /^\d{4}-\d{2}-\d{2}$/.test(o.birth) &&
+    o.height >= 120 && o.height <= 230 && ACT.some(a => a[0] === o.act) &&
+    (o.target == null || (o.target >= 800 && o.target <= 6000)) &&
+    (o.pace == null || [4, 2, 1, 0, 'kcal'].includes(o.pace));
+}
+let PF = (() => { try { const o = JSON.parse(localStorage.getItem(PKEY)); if (validProfile(o)) return o; } catch (e) {} return null; })();
+function ageOn(birth, day) {
+  const [by, bm, bd] = birth.split('-').map(Number), [y, m, d] = day.split('-').map(Number);
+  return y - by - ((m < bm || (m === bm && d < bd)) ? 1 : 0);
+}
+const bmr = (w, pf, age) => 10 * w + 6.25 * pf.height - 5 * age + (pf.sex === 'm' ? 5 : -161);
+const tdee = (w, pf, age) => bmr(w, pf, age) * pf.act;
+const kc = v => (Math.round(v / 10) * 10).toLocaleString('de-DE');
+const PACES = [4, 2, 1, 0];
+const KCAL_KG = 7700, MONTH = 30.44;
+const paceDef = kgMonth => kgMonth * KCAL_KG / MONTH; // tägliches Defizit
+function curPace() { return PF && PF.pace != null ? PF.pace : (PF && PF.target ? 'kcal' : 2); }
+function saveProfile() { try { localStorage.setItem(PKEY, JSON.stringify(PF)); } catch (e) {} }
+/* Tage bis Zielgewicht bei fester Kalorienmenge – Bedarf sinkt mit jedem Kilo mit */
+function kcalEtaDays(w0, pf, age, target) {
+  let w = w0;
+  for (let d = 0; d < 2000; d++) {
+    if (w <= S.goal) return d;
+    const def = tdee(w, pf, age) - target;
+    if (def <= 0) return null;
+    w -= def / 7700;
+  }
+  return null;
 }
 
 /* Wegovy-Phasen */
@@ -504,7 +697,7 @@ function renderHero() {
     return;
   }
   const last = entries[entries.length - 1];
-  const lost = CONFIG.startWeight - last.w;
+  const lost = S.startWeight - last.w;
   $('curW').innerHTML = `${fmtW(last.w)}<span>kg</span>`;
   $('curSub').textContent = `Aktuell · ${relDay(last.d)}`;
   $('chipStart').textContent = `${sign(-lost)} kg seit Start`;
@@ -518,10 +711,10 @@ function renderHero() {
     else if (diff < 0) { b.textContent = `${fmt(-diff)} kg vor Plan`; b.className = 'chip good'; }
     else { b.textContent = `${fmt(diff)} kg hinter Plan`; b.className = 'chip warn'; }
   }
-  const pct = Math.max(0, Math.min(1, lost / (CONFIG.startWeight - CONFIG.goal)));
+  const pct = Math.max(0, Math.min(1, lost / (S.startWeight - S.goal)));
   requestAnimationFrame(() => { arc.style.strokeDashoffset = C * (1 - pct); });
   $('ringPct').textContent = `${Math.round(pct * 100)} %`;
-  const rest = last.w - CONFIG.goal;
+  const rest = last.w - S.goal;
   $('restKg').textContent = rest > 0 ? fmt(rest) : '✓';
 }
 
@@ -547,17 +740,17 @@ function renderStats() {
     $('sTempo').innerHTML = `${sign(wk)}<small>kg</small>`;
     $('sTempo').className = 'v ' + (wk < 0 ? 'good' : wk > 0 ? 'warn' : '');
     $('sTempoS').textContent = tr.span < 10 ? 'pro Woche · noch wenig Daten' : 'pro Woche · Trend 14 Tage';
-    if (tr.slope < 0 && tr.yLast > CONFIG.goal) {
-      const eta = tr.lastX + Math.ceil((tr.yLast - CONFIG.goal) / -tr.slope);
+    if (tr.slope < 0 && tr.yLast > S.goal) {
+      const eta = tr.lastX + Math.ceil((tr.yLast - S.goal) / -tr.slope);
       $('sEta').textContent = fmtDate(fromDay(eta));
       const vs = eta - planEnd.x;
       $('sEtaS').textContent = tr.span < 10 ? 'noch unsicher (wenig Daten)'
         : Math.abs(vs) <= 3 ? 'genau im Plan' : vs < 0 ? `${Math.max(1, Math.round(-vs / 7))} Wo. vor Plan` : `${Math.max(1, Math.round(vs / 7))} Wo. hinter Plan`;
-    } else if (tr.yLast <= CONFIG.goal) { $('sEta').textContent = 'Erreicht'; $('sEtaS').textContent = 'Glückwunsch!'; }
+    } else if (tr.yLast <= S.goal) { $('sEta').textContent = 'Erreicht'; $('sEtaS').textContent = 'Glückwunsch!'; }
     else { $('sEta').textContent = '–'; $('sEtaS').textContent = 'Trend zeigt nicht nach unten'; }
   } else {
     $('sTempo').textContent = '–'; $('sTempo').className = 'v'; $('sTempoS').textContent = 'pro Woche';
-    $('sEta').textContent = '–'; $('sEtaS').textContent = 'Plan: Mitte Juni 2027';
+    $('sEta').textContent = '–'; $('sEtaS').textContent = `Plan: ${fmtDate(S.goalDate)}`;
   }
 }
 
@@ -593,10 +786,76 @@ function renderMed() {
   }).join('');
 }
 
+function renderKcal() {
+  const box = $('kcBody');
+  $('kcEdit').style.display = PF ? 'block' : 'none';
+  if (!PF) {
+    box.innerHTML = `<div class="kc-empty">Gib Geschlecht, Geburtsdatum, Größe und Aktivität an. Daraus berechnet die App deinen täglichen Bedarf – das Gewicht kommt automatisch aus deinen Einträgen, der Bedarf passt sich also mit jedem Kilo an.</div>
+      <button class="primary" id="kcSetup" type="button">Daten eingeben</button>`;
+    $('kcSetup').onclick = openProfile;
+    return;
+  }
+  const last = entries[entries.length - 1];
+  const w = last ? last.w : S.startWeight, baseDay = last ? dayNum(last.d) : dayNum(todayStr());
+  const age = ageOn(PF.birth, todayStr());
+  const b = bmr(w, PF, age), t = b * PF.act;
+  const act = ACT.find(a => a[0] === PF.act);
+  const pace = curPace();
+  // max. Zufuhr für ein Gewicht
+  const maxAt = wt => pace === 'kcal' ? PF.target : tdee(wt, PF, age) - paceDef(pace);
+  const intake = maxAt(w), def = t - intake, wk = def * 7 / KCAL_KG;
+
+  let html = `<div class="kc-big"><b>${kc(t)}</b><span>kcal Bedarf pro Tag</span></div>
+    <div class="kc-sub">bei ${fmt(w)} kg · Grundumsatz ${kc(b)} kcal · ${act[1]} (×${fmt(PF.act, 1, 3)}) · ${age} Jahre, ${PF.height} cm</div>
+    <div class="kc-lbl">Abnehmtempo pro Monat</div>
+    <div class="seg kc-seg" id="kcPace">
+      ${PACES.map(v => `<button type="button" data-p="${v}" class="${pace === v ? 'on' : ''}">${v} kg</button>`).join('')}
+      <button type="button" data-p="kcal" class="${pace === 'kcal' ? 'on' : ''}">Eigenes</button>
+    </div>
+    <div class="kc-tiles">
+      <div class="kc-tile"><small>${pace === 'kcal' ? 'Dein Ziel' : 'Max. pro Tag'}</small><b style="color:#ffc58a">${kc(intake)}</b><small>kcal</small></div>
+      <div class="kc-tile"><small>Defizit</small><b class="${def > 5 ? 'good' : def < -5 ? 'warn' : ''}">${Math.abs(def) < 5 ? '±0' : (def > 0 ? '−' : '+') + kc(Math.abs(def))}</b><small>kcal / Tag</small></div>
+      <div class="kc-tile"><small>≈ pro Woche</small><b class="${wk > 0.01 ? 'good' : wk < -0.01 ? 'warn' : ''}">${Math.abs(wk) < 0.01 ? '±0' : sign(-wk)}</b><small>kg</small></div>
+    </div>`;
+
+  // Prognose
+  let etaTxt;
+  if (pace === 0) etaTxt = `Gewicht halten: Mit <b>${kc(intake)} kcal</b> pro Tag bleibst du bei ${fmt(w)} kg.`;
+  else if (w <= S.goal) etaTxt = `Zielgewicht ${kgS(S.goal)} kg ist erreicht.`;
+  else {
+    const days = pace === 'kcal' ? kcalEtaDays(w, PF, age, PF.target) : Math.ceil((w - S.goal) / pace * MONTH);
+    etaTxt = days != null
+      ? `Rechnerisch: <b>${kgS(S.goal)} kg am ${weekday(fromDay(baseDay + days))}, ${fmtDate(fromDay(baseDay + days))}</b> <span style="color:var(--faint)">(Plan: ${fmtDate(S.goalDate)})</span>`
+      : `<span class="warn">Mit ${kc(PF.target)} kcal wird ${kgS(S.goal)} kg rechnerisch nicht erreicht.</span>`;
+  }
+  html += `<div class="kc-eta">${etaTxt}</div>`;
+  const floor = PF.sex === 'm' ? 1500 : 1200;
+  if (pace !== 0 && intake < floor) {
+    html += `<div class="kc-warn">Unter ${kc(floor)} kcal pro Tag${PF.sex === 'm' ? ' (Männer)' : ' (Frauen)'} wird meist eine ärztliche Begleitung empfohlen.</div>`;
+  }
+
+  const row = wt => {
+    const m = maxAt(wt);
+    return `<b>${kc(tdee(wt, PF, age))}</b><em>${pace === 0 ? 'Bedarf' : 'max. ' + kc(m)}</em>`;
+  };
+  html += `<div class="kc-flow">
+      <div><small>Start ${kgS(S.startWeight)} kg</small>${row(S.startWeight)}</div><span class="arr">→</span>
+      <div class="now"><small>Jetzt ${fmt(w)} kg</small>${row(w)}</div><span class="arr">→</span>
+      <div><small>Ziel ${kgS(S.goal)} kg</small>${row(S.goal)}</div></div>
+    <div class="kc-note">Oben der Bedarf, darunter die max. Zufuhr für dein Tempo – beides sinkt mit jedem Kilo und wird bei jedem neuen Eintrag neu berechnet. Richtwert nach der Mifflin-St-Jeor-Formel (7.700 kcal ≈ 1 kg); der echte Bedarf kann abweichen.</div>`;
+  box.innerHTML = html;
+
+  $('kcPace').querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+    const v = btn.dataset.p === 'kcal' ? 'kcal' : Number(btn.dataset.p);
+    if (v === 'kcal' && !PF.target) { openProfile(); setTimeout(() => $('pTarget').focus(), 350); return; }
+    PF.pace = v; saveProfile(); renderKcal();
+  }));
+}
+
 function renderMilestones() {
   const t = dayNum(todayStr());
-  $('msBody').innerHTML = CONFIG.plan.map(([d, w]) => {
-    const x = dayNum(d);
+  $('msBody').innerHTML = milestones().map(x => {
+    const w = sollAt(x);
     let best = null;
     entries.forEach(e => { const dx = Math.abs(dayNum(e.d) - x); if (dx <= 3 && (!best || dx < best.dx)) best = { e, dx }; });
     let dot = 'dot', ist = `<span style="color:var(--faint)">${x > t ? 'offen' : '–'}</span>`;
@@ -658,7 +917,7 @@ function viewWindow() {
   const t = dayNum(todayStr());
   const last = entries.length ? dayNum(entries[entries.length - 1].d) : t;
   const ref = Math.max(t, last);
-  const start = dayNum(CONFIG.startDate) - 2;
+  const start = dayNum(S.startDate) - 2;
   if (range === 'plan') return [start, Math.max(planEnd.x + 10, ref + 5)];
   const [back, fwd] = range === '3m' ? [75, 15] : [24, 6];
   let x0 = ref - back, x1 = ref + fwd;
@@ -682,8 +941,8 @@ function drawChart() {
   let ys = vis.map(e => e.w);
   planPts.forEach(p => { if (p.x >= x0 && p.x <= x1) ys.push(p.w); });
   [x0, x1].forEach(x => { const s = sollAt(x); if (s != null) ys.push(s); });
-  if (range === 'plan') ys.push(CONFIG.goal);
-  if (!ys.length) ys = [CONFIG.startWeight, CONFIG.goal];
+  if (range === 'plan') ys.push(S.goal);
+  if (!ys.length) ys = [S.startWeight, S.goal];
   let yMin = Math.min(...ys), yMax = Math.max(...ys);
   const pad = Math.max(yMax - yMin, 2) * 0.08 + 0.3;
   yMin -= pad; yMax += pad;
@@ -750,21 +1009,21 @@ function drawChart() {
   });
 
   // Ziel 80 kg
-  if (CONFIG.goal >= yMin && CONFIG.goal <= yMax) {
-    el('line', { x1: P.l, x2: W - P.r, y1: Y(CONFIG.goal), y2: Y(CONFIG.goal), stroke: '#ffc94d', 'stroke-width': 1.5, 'stroke-dasharray': '1 5', 'stroke-linecap': 'round', opacity: .9 }, plot);
-    const tx = el('text', { x: P.l + 6, y: Y(CONFIG.goal) - 7, fill: '#ffc94d', 'font-size': 11, 'font-weight': 650 }, plot);
-    tx.textContent = 'Ziel 80 kg';
+  if (S.goal >= yMin && S.goal <= yMax) {
+    el('line', { x1: P.l, x2: W - P.r, y1: Y(S.goal), y2: Y(S.goal), stroke: '#ffc94d', 'stroke-width': 1.5, 'stroke-dasharray': '1 5', 'stroke-linecap': 'round', opacity: .9 }, plot);
+    const tx = el('text', { x: P.l + 6, y: Y(S.goal) - 7, fill: '#ffc94d', 'font-size': 11, 'font-weight': 650 }, plot);
+    tx.textContent = `Ziel ${kgS(S.goal)} kg`;
   }
   // Heute
   if (t >= x0 && t <= x1) {
     el('line', { x1: X(t), x2: X(t), y1: P.t, y2: H - P.b, stroke: 'rgba(255,255,255,.18)', 'stroke-width': 1, 'stroke-dasharray': '2 4' }, plot);
   }
   // Zielverlauf
-  const pp = planPts.concat([{ x: Math.max(x1, planEnd.x) + 5, w: CONFIG.goal }]);
+  const pp = planPts.concat([{ x: Math.max(x1, planEnd.x) + 5, w: S.goal }]);
   el('path', { d: pp.map((p, i) => (i ? 'L' : 'M') + X(p.x).toFixed(1) + ',' + Y(p.w).toFixed(1)).join(''),
     fill: 'none', stroke: 'rgba(255,255,255,.45)', 'stroke-width': 1.6, 'stroke-dasharray': '5 6', 'stroke-linecap': 'round' }, plot);
-  planPts.forEach(p => {
-    if (p.x >= x0 && p.x <= x1) el('circle', { cx: X(p.x), cy: Y(p.w), r: 2.5, fill: 'rgba(255,255,255,.55)' }, plot);
+  milestones().forEach(mx => {
+    if (mx >= x0 && mx <= x1) el('circle', { cx: X(mx), cy: Y(sollAt(mx)), r: 2.5, fill: 'rgba(255,255,255,.55)' }, plot);
   });
 
   // Ist
@@ -782,7 +1041,7 @@ function drawChart() {
       el('circle', { cx: X(lx), cy: Y(last.w), r: 5, fill: '#fff', stroke: '#6f9dff', 'stroke-width': 2.5 }, plot);
     }
   }
-  $('chartInfo').textContent = `${fmtDate(fromDay(Math.max(x0, dayNum(CONFIG.startDate))))} – ${fmtDate(fromDay(x1))}`;
+  $('chartInfo').textContent = `${fmtDate(fromDay(Math.max(x0, dayNum(S.startDate))))} – ${fmtDate(fromDay(x1))}`;
   CS = { X, Y, x0, x1, W, P, pw, vis, hover: el('g', { 'pointer-events': 'none' }, svg) };
 }
 
@@ -820,7 +1079,7 @@ function showTip(ev) {
 function hideTip() { $('tip').style.display = 'none'; if (CS) CS.hover.innerHTML = ''; }
 
 function renderAll() {
-  renderHero(); renderMed(); renderStats(); drawChart(); renderList(); renderMilestones();
+  applyLabels(); renderHero(); renderMed(); renderKcal(); renderStats(); drawChart(); renderList(); renderMilestones();
   document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.r === range));
 }
 
@@ -845,7 +1104,7 @@ $('dateIn').addEventListener('change', () => { $('wIn').value = ''; syncForm(); 
 document.querySelectorAll('.step').forEach(b => b.addEventListener('click', () => {
   let v = parseW($('wIn').value);
   if (!isFinite(v)) v = parseW($('wIn').placeholder);
-  if (!isFinite(v)) v = CONFIG.startWeight;
+  if (!isFinite(v)) v = S.startWeight;
   v = Math.round((v + Number(b.dataset.s)) * 10) / 10;
   $('wIn').value = fmt(v, 1, 1);
   if (navigator.vibrate) navigator.vibrate(5);
@@ -905,6 +1164,96 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
+/* =================== Einstellungen =================== */
+function saveSettings() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} rebuildPlan(); }
+function readForm() {
+  return {
+    startDate: $('fStartDate').value, goalDate: $('fGoalDate').value,
+    startWeight: Math.round(parseW($('fStartW').value) * 100) / 100, goal: Math.round(parseW($('fGoal').value) * 100) / 100,
+  };
+}
+function updateInfo() {
+  const o = readForm(), box = $('fInfo');
+  if (!validSettings(o)) {
+    box.innerHTML = '<span class="warn">Bitte prüfen: Zielgewicht muss unter dem Startgewicht liegen, Zieldatum nach dem Startdatum.</span>';
+    $('fSave').disabled = true; $('fSave').style.opacity = .5; return;
+  }
+  $('fSave').disabled = false; $('fSave').style.opacity = 1;
+  const days = dayNum(o.goalDate) - dayNum(o.startDate), wk = days / 7, drop = o.startWeight - o.goal, pace = drop / wk;
+  box.innerHTML = `Plan: <b>−${fmt(drop)} kg</b> in <b>${fmt(wk, 0, 0)} Wochen</b><br>` +
+    `Ø <b class="${pace > 1.5 ? 'warn' : ''}">${fmt(pace, 1, 2)} kg pro Woche</b> · Ziel am ${weekday(o.goalDate)}, ${fmtDate(o.goalDate)}`;
+}
+function openSheet() {
+  $('fStartDate').value = S.startDate; $('fGoalDate').value = S.goalDate;
+  $('fStartW').value = fmt(S.startWeight, 1, 2); $('fGoal').value = fmt(S.goal, 1, 2);
+  updateInfo(); hideTip(); $('sheet').classList.add('open'); document.body.classList.add('sheet-open');
+}
+function closeSheet() {
+  document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  document.querySelectorAll('.sheet').forEach(x => x.classList.remove('open'));
+  document.body.classList.remove('sheet-open');
+}
+$('setBtn').addEventListener('click', openSheet);
+$('sheetBg').addEventListener('click', closeSheet);
+['fStartDate', 'fGoalDate', 'fStartW', 'fGoal'].forEach(id => { $(id).addEventListener('input', updateInfo); $(id).addEventListener('change', updateInfo); });
+$('fSave').addEventListener('click', () => {
+  const o = readForm(); if (!validSettings(o)) return;
+  S = o; saveSettings(); closeSheet(); renderAll(); syncForm(); toast('Start & Ziel gespeichert');
+});
+$('fReset').addEventListener('click', () => {
+  if (!confirm('Start & Ziel auf die Standardwerte zurücksetzen?')) return;
+  S = { ...CONFIG.defaults }; saveSettings(); closeSheet(); renderAll(); syncForm(); toast('Standardwerte wiederhergestellt');
+});
+
+/* =================== Persönliche Daten =================== */
+$('pAct').innerHTML = ACT.map(a => `<option value="${a[0]}">${a[1]} – ${a[2]}</option>`).join('');
+let pSexVal = null;
+function setSex(v) { pSexVal = v; document.querySelectorAll('#pSex button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); updatePInfo(); }
+document.querySelectorAll('#pSex button').forEach(b => b.addEventListener('click', () => setSex(b.dataset.v)));
+function readProfile() {
+  const tg = parseInt(String($('pTarget').value).replace(/\D/g, ''), 10);
+  return { sex: pSexVal, birth: $('pBirth').value, height: parseInt(String($('pHeight').value).replace(/\D/g, ''), 10),
+           act: Number($('pAct').value), target: isFinite(tg) && tg > 0 ? tg : null };
+}
+function updatePInfo() {
+  const o = readProfile(), box = $('pInfo');
+  const ok = validProfile(o);
+  $('pSave').disabled = !ok; $('pSave').style.opacity = ok ? 1 : .5;
+  if (!ok) {
+    const miss = [];
+    if (!o.sex) miss.push('Geschlecht');
+    if (!o.birth) miss.push('Geburtsdatum');
+    if (!(o.height >= 120 && o.height <= 230)) miss.push('Größe');
+    if (o.target != null && !(o.target >= 800 && o.target <= 6000)) miss.push('Kalorienziel (800–6000)');
+    box.innerHTML = miss.length ? `Noch offen: ${miss.join(', ')}` : 'Bitte Angaben prüfen';
+    return;
+  }
+  const last = entries[entries.length - 1], w = last ? last.w : S.startWeight, age = ageOn(o.birth, todayStr());
+  const t = tdee(w, o, age);
+  box.innerHTML = `Bei <b>${fmt(w)} kg</b> und ${age} Jahren: <b>${kc(t)} kcal</b> pro Tag` +
+    (o.target ? `<br>Mit ${kc(o.target)} kcal: Defizit <b>${kc(t - o.target)} kcal</b> ≈ ${sign(-(t - o.target) * 7 / 7700)} kg pro Woche` : '');
+}
+['pBirth', 'pHeight', 'pAct', 'pTarget'].forEach(id => { $(id).addEventListener('input', updatePInfo); $(id).addEventListener('change', updatePInfo); });
+function openProfile() {
+  setSex(PF ? PF.sex : null);
+  $('pBirth').value = PF ? PF.birth : '';
+  $('pHeight').value = PF ? PF.height : '';
+  $('pAct').value = String(PF ? PF.act : 1.2);
+  $('pTarget').value = PF && PF.target ? PF.target : '';
+  updatePInfo(); hideTip(); $('psheet').classList.add('open'); document.body.classList.add('sheet-open');
+}
+$('kcEdit').addEventListener('click', openProfile);
+$('pCancel').addEventListener('click', closeSheet);
+$('pSave').addEventListener('click', () => {
+  const o = readProfile(); if (!validProfile(o)) return;
+  const prevPace = PF ? PF.pace : null;
+  o.pace = prevPace != null ? prevPace : (o.target ? 'kcal' : 2);
+  if (o.pace === 'kcal' && !o.target) o.pace = 2;
+  if (prevPace !== 'kcal' && o.target && PF && PF.target !== o.target) o.pace = 'kcal';
+  PF = o; saveProfile();
+  closeSheet(); renderAll(); toast('Daten gespeichert');
+});
+
 /* =================== Backup =================== */
 async function shareOrDownload(content, name, type) {
   const file = new File([content], name, { type });
@@ -918,7 +1267,7 @@ async function shareOrDownload(content, name, type) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 $('expJson').addEventListener('click', () => {
-  const data = JSON.stringify({ app: 'gewichts-tracker', version: 1, exported: new Date().toISOString(), entries }, null, 2);
+  const data = JSON.stringify({ app: 'gewichts-tracker', version: 3, exported: new Date().toISOString(), settings: S, profile: PF, entries }, null, 2);
   shareOrDownload(data, `gewicht-backup-${todayStr()}.json`, 'application/json');
 });
 $('expCsv').addEventListener('click', () => {
@@ -938,7 +1287,10 @@ $('impFile').addEventListener('change', async ev => {
     if (!confirm(`${arr.length} Einträge importieren? Vorhandene Tage werden überschrieben.`)) return;
     const map = new Map(entries.map(e => [e.d, e]));
     arr.forEach(e => map.set(e.d, e));
-    entries = sortE([...map.values()]); save(entries); renderAll(); syncForm();
+    entries = sortE([...map.values()]); save(entries);
+    if (!Array.isArray(obj) && validSettings(obj.settings)) { S = obj.settings; saveSettings(); }
+    if (!Array.isArray(obj) && validProfile(obj.profile)) { PF = obj.profile; try { localStorage.setItem(PKEY, JSON.stringify(PF)); } catch (e) {} }
+    renderAll(); syncForm();
     toast(`${arr.length} Einträge importiert`);
   } catch (e) { toast('Datei konnte nicht gelesen werden'); }
   finally { ev.target.value = ''; }
